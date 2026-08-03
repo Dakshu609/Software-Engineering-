@@ -1,10 +1,23 @@
 # Cloud Gaming Console Platform (Software Engineering Project)
+> **AI Context / Master README**
+>
+> This document contains the complete context of the project. Any AI assistant should read this before generating diagrams, documentation, reports, database schemas, or code so that all outputs remain consistent.
 
-## Project Overview
+---
 
-This project is a **Software Engineering (SE)** academic project based on a **Cloud Gaming Console Platform**. The goal is to design and document a complete software system that allows users to play games hosted on cloud servers through a web application. The focus is on software engineering artifacts (SRS, UML, ER Diagram, DFD, Database Design, etc.) rather than implementing a real cloud gaming service.
+# Project Overview
 
-> **Important:** The project simulates cloud gaming infrastructure. It does **not** implement actual game streaming like Xbox Cloud Gaming or NVIDIA GeForce NOW.
+This is a **Software Engineering (SE)** academic project based on a **Cloud Gaming Console Platform**.
+
+The project is **documentation-oriented**, not infrastructure-oriented. It demonstrates complete Software Engineering analysis and design while **simulating** a cloud gaming service.
+
+The objective is **NOT** to build an actual cloud streaming platform like:
+
+- Xbox Cloud Gaming
+- NVIDIA GeForce NOW
+- Amazon Luna
+
+Instead, the project simulates how such a platform works using proper Software Engineering methodologies.
 
 ---
 
@@ -14,61 +27,76 @@ This project is a **Software Engineering (SE)** academic project based on a **Cl
 
 ---
 
-# Project Description
+# Organization
 
-GameSphere Technologies is developing a web-based Cloud Gaming Console Platform that enables users to play games hosted on cloud servers without requiring high-end hardware.
+**GameSphere Technologies**
 
-Users can:
+GameSphere Technologies is a fictional company developing a browser-based cloud gaming platform where users can purchase, rent, and play games hosted on cloud servers.
 
-- Register and Login
-- Browse available games
+---
+
+# Project Objective
+
+Design and document a complete Cloud Gaming Platform including:
+
+- Software Requirement Specification (SRS)
+- Requirement Analysis
+- Functional Requirements
+- Non-functional Requirements
+- UML Diagrams
+- ER Diagram
+- DFD
+- Activity Diagram
+- Sequence Diagram
+- Class Diagram
+- Database Design
+- Normalization
+- Test Cases
+- Risk Analysis
+- Final Documentation
+
+No real cloud streaming implementation is required.
+
+---
+
+# Project Scope
+
+The platform allows users to:
+
+- Register
+- Login
+- Browse games
 - Search games
+- Buy games
+- Rent games
 - Launch games
-- Save game progress
-- Resume games from any device
+- Save progress
+- Resume progress
 - View gaming history
-- Subscribe to premium plans
+- Manage subscription
 
 Administrators can:
 
 - Manage users
 - Manage games
 - Manage cloud servers
-- Monitor platform activities
-
-The application is intended as a Software Engineering academic project and demonstrates complete software analysis and design.
-
----
-
-# Scope
-
-The project focuses on:
-
-- Software Requirement Specification (SRS)
-- Requirement Analysis
-- Functional Requirements
-- Non-Functional Requirements
-- Use Case Diagram
-- ER Diagram
-- DFD
-- Class Diagram
-- Database Design
-- Testing
-- Documentation
-
-Actual GPU cloud streaming is **not** implemented.
+- Monitor gaming sessions
+- Generate reports
 
 ---
 
-# Main Modules
+# Core Modules
 
 ## User Module
 
-- Registration
+- User Registration
 - Login
+- Logout
 - Profile Management
 - Subscription
-- Play Games
+- Purchase Games
+- Rent Games
+- Launch Games
 - Cloud Save
 - Gaming History
 
@@ -78,30 +106,35 @@ Actual GPU cloud streaming is **not** implemented.
 
 - Browse Games
 - Search Games
-- View Game Details
-- Launch Game
-- Game Categories
+- Game Details
 - Ratings
+- Categories
+- Purchase
+- Rent
+- Launch
 
 ---
 
-## Server Module
+## Cloud Server Module
 
-- Allocate Cloud Server
-- Host Games
+- Allocate Server
+- Release Server
 - Monitor Server Load
-- Server Status
+- Manage Capacity
 - Region Management
+- Server Status
 
 ---
 
 ## Admin Module
 
 - Manage Users
-- Add/Edit/Delete Games
-- Manage Cloud Servers
-- View Reports
+- Add Games
+- Edit Games
+- Delete Games
+- Manage Servers
 - Monitor Sessions
+- Reports
 
 ---
 
@@ -111,44 +144,49 @@ Actual GPU cloud streaming is **not** implemented.
 |----|-------------|----------|
 | R1 | User Registration | High |
 | R2 | User Login | High |
-| R3 | Search Games | High |
-| R4 | Launch Game | High |
-| R5 | Cloud Save | High |
-| R6 | Subscription Management | High |
+| R3 | Browse/Search Games | High |
+| R4 | Purchase/Rent Game | High |
+| R5 | Launch Game | High |
+| R6 | Cloud Save | High |
 | R7 | Gaming History | Medium |
-| R8 | Admin Dashboard | High |
+| R8 | Admin Management | High |
 
 ---
 
-# Non-Functional Requirements
+# Non Functional Requirements
 
 ## Performance
 
-- Available 24×7
+- System available 24×7
 - Support at least 200 concurrent users
-- Search response within 2 seconds
-- Game launch within 10 seconds
+- Search response < 2 seconds
+- Game launch < 10 seconds
+
+---
 
 ## Security
 
-- Password hashing
-- HTTPS communication
-- Secure authentication
-- Session timeout
-- Protected cloud save data
+- Password Hashing
+- HTTPS
+- Authentication
+- Session Timeout
+- Secure Cloud Save
+
+---
 
 ## Reliability
 
 - Recover interrupted sessions
-- Preserve cloud save data
+- Preserve game progress
+
+---
 
 ## Design Constraints
 
-- Web-based application
-- HTML5
-- Modern browser support
-- REST API architecture
+- HTML5 Web Application
+- REST APIs
 - Relational Database
+- Modern Browser Support
 
 ---
 
@@ -159,55 +197,68 @@ Frontend
 - HTML5
 - CSS3
 - JavaScript
-- React (optional)
+- React (Optional)
 
 Backend
 
 - Node.js + Express
 
-or
+OR
 
 - Python + Flask/FastAPI
 
 Database
 
-- MySQL / PostgreSQL
+- MySQL
+- PostgreSQL
 
 ---
 
-# Identified Conceptual Classes
-
-After requirement analysis, the following conceptual classes were identified.
+# Main Conceptual Classes
 
 Primary Classes
 
 - User
+- Admin
 - Game
 - Server
-- Admin
 
-Additional Classes
+Supporting Classes
 
-- Subscription Plan
+- GamingSession
+- CloudSave
+- Subscription
 - Payment
-- Gaming Session
-- Cloud Save
-- Gaming History
 - Notification
+- GamingHistory
+- PurchaseManager
+- GameSessionManager
+- ServerManager
 
 ---
 
-# ER Diagram Design
+# ER Diagram
 
-The ER model follows **Chen Notation**.
+## Notation
 
-## Entities
+Chen Notation
 
-### USER
+Use
+
+- Rectangle → Entity
+- Ellipse → Attribute
+- Double Ellipse → Multivalued Attribute
+- Dashed Ellipse → Derived Attribute
+- Underlined Attribute → Primary Key
+- Diamond → Relationship
+
+---
+
+## USER
 
 Attributes
 
-- User_ID (Primary Key)
+- User_ID (PK)
 - Username
 - Full_Name
 - Email
@@ -221,11 +272,11 @@ Attributes
 
 ---
 
-### GAME
+## GAME
 
 Attributes
 
-- Game_ID (Primary Key)
+- Game_ID (PK)
 - Game_Name
 - Genre
 - Developer
@@ -237,11 +288,11 @@ Attributes
 
 ---
 
-### SERVER
+## SERVER
 
 Attributes
 
-- Server_ID (Primary Key)
+- Server_ID (PK)
 - Server_Name
 - Region
 - IP_Address
@@ -253,11 +304,11 @@ Attributes
 
 ---
 
-### ADMIN
+## ADMIN
 
 Attributes
 
-- Admin_ID (Primary Key)
+- Admin_ID (PK)
 - Admin_Name
 - Email
 - Password
@@ -270,186 +321,578 @@ Attributes
 
 # ER Relationships
 
-### USER — PLAYS — GAME
+USER -- PLAYS -- GAME
 
-Relationship
+- M:N
 
-PLAYS
+GAME -- HOSTED_ON -- SERVER
 
-Cardinality
+- M:1
 
-Many-to-Many (M:N)
+ADMIN -- MANAGES -- USER
 
-Meaning
+- 1:N
 
-A user can play multiple games, and a game can be played by multiple users.
+ADMIN -- MANAGES -- GAME
 
----
+- 1:N
 
-### GAME — HOSTED_ON — SERVER
+ADMIN -- MONITORS -- SERVER
 
-Relationship
-
-HOSTED_ON
-
-Cardinality
-
-Many-to-One (M:1)
-
-Meaning
-
-Multiple games can be hosted on one cloud server.
+- 1:N
 
 ---
 
-### ADMIN — MANAGES — USER
+# UML Class Diagram
 
-Relationship
+Classes used
 
-MANAGES
+- User
+- Admin
+- Game
+- Server
+- GamingSession
+- CloudSave
 
-Cardinality
+Inheritance
 
-One-to-Many (1:N)
+Admin extends User
 
-Meaning
+Composition
 
-One admin manages multiple users.
+User owns CloudSave
 
----
+Server owns GamingSession
 
-### ADMIN — MANAGES — GAME
+Associations
 
-Relationship
+User ↔ GamingSession
 
-MANAGES
+Game ↔ GamingSession
 
-Cardinality
+Admin ↔ Game
 
-One-to-Many (1:N)
+Admin ↔ Server
 
-Meaning
-
-One admin manages multiple games.
-
----
-
-### ADMIN — MONITORS — SERVER
-
-Relationship
-
-MONITORS
-
-Cardinality
-
-One-to-Many (1:N)
-
-Meaning
-
-One admin monitors multiple cloud servers.
+Admin ↔ User
 
 ---
 
-# ER Diagram Notation
+# Use Case Diagram
 
-The ER diagram must use standard Chen notation.
+## Actors
 
-- Rectangle → Entity
-- Ellipse → Attribute
-- Double Ellipse → Multivalued Attribute
-- Dashed Ellipse → Derived Attribute
-- Underlined Attribute → Primary Key
-- Diamond → Relationship
-- Connectors → Relationships
-- Cardinality → 1:1, 1:N, M:N
+- User
+- Guest
+- Admin
+- Payment Gateway
+- Cloud Server
 
 ---
 
-# Practical 3 (ER Modeling)
+## Main Use Cases
 
-The practical follows the same writing style as the provided Library Information System practical.
+UC1
 
-It contains:
+Register
 
-- Introduction
-- Entity Identification
-- User Entity
-- Game Entity
-- Server Entity
-- Admin Entity
-- Relationship Explanation
-- Figure References
+UC2
 
-Figures
+Login
 
-- Figure 1 — User Entity
-- Figure 2 — Game Entity
-- Figure 3 — Server Entity
-- Figure 4 — Admin Entity
-- Figure 5 — Complete ER Diagram
+UC3
+
+Browse/Search Games
+
+UC4
+
+Purchase/Rent Game
+
+UC5
+
+Launch Game
+
+UC6
+
+Cloud Save
+
+UC7
+
+Logout
+
+UC8
+
+Manage Games
+
+UC9
+
+Manage Users
+
+UC10
+
+Monitor Servers
 
 ---
 
-# Database Entities
+## Use Case Relationships
 
-Main tables include:
+### Include
+
+Purchase Game
+
+includes
+
+Payment Verification
+
+Launch Game
+
+includes
+
+Server Allocation
+
+Launch Game
+
+includes
+
+Authentication
+
+---
+
+### Extend
+
+Forgot Password
+
+extends
+
+Login
+
+---
+
+### Generalization
+
+Purchase/Rent Game
+
+↓
+
+Rent Game
+
+↓
+
+Buy Game
+
+---
+
+# Sequence Diagrams
+
+Created
+
+## Figure 1
+
+Launch Game
+
+Objects
+
+- User
+- GameSessionManager
+- ServerManager
+- Server
+- Game
+- GamingSession
+
+Flow
+
+User
+
+↓
+
+Launch Game
+
+↓
+
+Verify Ownership
+
+↓
+
+Allocate Server
+
+↓
+
+Create Session
+
+↓
+
+Launch Game
+
+↓
+
+Return Success
+
+---
+
+## Figure 2
+
+Purchase Game
+
+Objects
+
+- User
+- PurchaseManager
+- PaymentGateway
+- Game
+
+Flow
+
+User
+
+↓
+
+Buy Game
+
+↓
+
+Payment
+
+↓
+
+Verify Payment
+
+↓
+
+Update Library
+
+↓
+
+Success
+
+---
+
+# Activity Diagrams
+
+Prepared
+
+---
+
+## Figure 1
+
+New User Registration
+
+Swimlanes
+
+- User
+- System
+
+Flow
+
+Fill Form
+
+↓
+
+Validate
+
+↓
+
+Already Exists?
+
+↓
+
+Create Account
+
+↓
+
+Registration Success
+
+---
+
+## Figure 2
+
+Purchase New Game
+
+Flow
+
+Browse Game
+
+↓
+
+Select Game
+
+↓
+
+Payment
+
+↓
+
+Payment Success?
+
+↓
+
+Add To Library
+
+↓
+
+Complete
+
+---
+
+## Figure 3
+
+Play Game
+
+Flow
+
+Select Game
+
+↓
+
+Verify Ownership
+
+↓
+
+Allocate Server
+
+↓
+
+Create Session
+
+↓
+
+Launch Game
+
+↓
+
+Cloud Save
+
+↓
+
+Release Server
+
+↓
+
+End
+
+---
+
+# Data Flow Diagram
+
+Prepared
+
+---
+
+## Figure 1
+
+Context Level DFD
+
+External Entities
+
+- User
+- Admin
+- Payment Gateway
+
+Data Stores
+
+- User Database
+- Game Database
+- Cloud Server Database
+
+Main Process
+
+Cloud Gaming Console Platform
+
+---
+
+## Figure 2
+
+Level 1 DFD
+
+Processes
+
+1.1 Registration & Authentication
+
+1.2 Browse/Search Games
+
+1.3 Purchase Game
+
+1.4 Play Game
+
+1.5 Cloud Save & Gaming History
+
+1.6 Admin Management
+
+---
+
+# Database Tables
 
 - Users
+- Admins
 - Games
 - Servers
-- Admins
 - GamingSessions
 - CloudSaves
-- SubscriptionPlans
+- Subscriptions
 - Payments
-- GamingHistory
 - Notifications
+- GamingHistory
 
 ---
 
-# Assumptions
+# Practicals Completed
 
-- Users require an active subscription to launch premium games.
-- Every game is hosted on one active cloud server.
-- One cloud server can host multiple games.
-- Administrators manage users, games, and servers.
-- Passwords are stored using hashing algorithms.
-- Cloud save data is linked to user accounts.
-- Actual cloud streaming is simulated.
+## Practical 1
+
+Problem Statement
+
+Requirement Analysis
+
+Functional Requirements
+
+Non Functional Requirements
 
 ---
 
-# Project Goal
+## Practical 2
 
-The objective is to build a complete Software Engineering project with proper documentation and design artifacts rather than a production-ready cloud gaming platform.
+Conceptual Classes
 
-The final deliverables should include:
+Entity Identification
 
-- SRS
+Candidate Classes
+
+---
+
+## Practical 3
+
+ER Diagram
+
+Entity Sets
+
+Relationships
+
+Chen Notation
+
+---
+
+## Practical 4
+
+Use Case Diagram
+
+Actor Identification
+
+Use Cases
+
+Include
+
+Extend
+
+Generalization
+
+Use Case Specifications
+
+---
+
+## Practical 5
+
+Sequence Diagram
+
+Class Diagram
+
+Inheritance
+
+Composition
+
+Dependency
+
+Association
+
+---
+
+## Practical 6
+
+Activity Diagram
+
+New User Registration
+
+Purchase Game
+
+Play Game
+
+---
+
+## Practical 7
+
+Context Level DFD
+
+Level 1 DFD
+
+Data Flow Explanation
+
+---
+
+# Documentation Style
+
+Every practical follows the writing style of a traditional university Software Engineering manual.
+
+Each practical contains:
+
+- Introduction
 - Case Study
-- Requirement Analysis
-- Functional & Non-functional Requirements
-- Use Case Diagram
-- ER Diagram
-- DFD
-- Class Diagram
-- Database Design
-- Normalization
-- Test Cases
-- Gantt Chart
-- Risk Analysis
-- Final Documentation
+- Explanation
+- Figure References
+- Formal Technical Language
+- Paragraph-based descriptions
+
+No bullet-heavy explanations unless specifically required.
 
 ---
 
-# Important Instruction for Any AI
+# Project Assumptions
+
+- Cloud gaming is simulated.
+- No real GPU streaming.
+- Users must login before purchasing or playing games.
+- Users can either buy or rent games.
+- Purchased/rented games appear in the user's library.
+- Cloud servers are allocated dynamically.
+- Cloud Save stores progress automatically.
+- Passwords are hashed.
+- Admin manages users, games, and servers.
+- Payment Gateway is an external system.
+
+---
+
+# AI Instructions (Very Important)
 
 When generating future content for this project:
 
-- Maintain consistency with the Cloud Gaming Console Platform domain.
-- Use the entities **User**, **Game**, **Server**, and **Admin** as the core model.
-- Follow Chen notation for ER diagrams.
-- Keep all documentation in a formal Software Engineering report style similar to university practical manuals.
-- Do not introduce unrelated entities unless necessary.
-- Treat the platform as a **simulation of cloud gaming**, not a real game streaming infrastructure.
-- Ensure all diagrams, database schemas, and documentation remain internally consistent with the requirements and ER model described above.
+1. Maintain consistency with the existing project.
+2. Never change entity names unless explicitly requested.
+3. Keep **User**, **Game**, **Server**, and **Admin** as the core entities.
+4. Use **GameSphere Technologies** as the fictional organization.
+5. Assume cloud gaming is **simulated**, not real streaming.
+6. Match the writing style of university practical manuals (similar to the Library Information System example).
+7. When writing case studies, reference figures as:
+   - Figure 1
+   - Figure 2
+   - Figure 3
+8. Use formal academic English.
+9. Ensure all UML diagrams, DFDs, ER diagrams, sequence diagrams, and activity diagrams remain consistent with one another.
+10. Do not introduce unnecessary entities or modules that break the existing architecture.
+11. If generating code, database schema, APIs, or frontend pages, ensure they align with the documented project structure and relationships.
+12. Prefer modular, object-oriented design and RESTful architecture for implementation examples.
+
+---
+
+# End Goal
+
+Produce a complete, internally consistent Software Engineering project that includes:
+
+- SRS
+- Case Studies
+- UML Diagrams
+- ER Diagram
+- DFD
+- Database Design
+- Normalization
+- Testing
+- Documentation
+- Implementation (optional)
+
+Everything should appear as if it belongs to one cohesive Cloud Gaming Console Platform project developed by **GameSphere Technologies**.
